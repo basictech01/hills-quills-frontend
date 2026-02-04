@@ -7,7 +7,7 @@ import { StoriesTable } from "../../../features/web-story/component/stories-tabl
 import { useStories } from "@/features/web-story/hooks"
 import { useRouter } from "next/navigation"
 import { useStoryFilterHook, } from "@/features/web-story/hooks/useStoryFilterHook"
-import Filter from "../../../components/molecules/filter"
+import FilterStories from "@/components/molecules/filter-stories"
 
 
 export default function StoriesPage() {
@@ -38,7 +38,7 @@ export default function StoriesPage() {
         </div>
 
         {/* Filters */}
-        <Filter
+        <FilterStories
           searchTerm={searchTerm}
           setSearchTerm={setSearchTerm}
           statusFilter={statusFilter}

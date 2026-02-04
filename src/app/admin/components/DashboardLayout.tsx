@@ -87,7 +87,7 @@ function AppSidebar() {
               </DropdownMenuTrigger>
               <DropdownMenuContent side="top" className="w-[--radix-popper-anchor-width]">
                 <DropdownMenuItem asChild className="text-red-600">
-                  <a href="/admin/logout">
+                  <a href="/login/admin">
                     <LogOut className="mr-2 h-4 w-4" />
                     Sign out
                   </a>
