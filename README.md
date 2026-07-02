@@ -99,7 +99,7 @@ flowchart LR
   State -->|HTTPS / JSON| API
   API --> DB
   API --> Storage
-  Features -->|image upload<br/>(compressed client-side)| API
+  Features -->|image upload - compressed client-side| API
 ```
 
 ### Editorial workflow
