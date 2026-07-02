@@ -3,6 +3,7 @@ import RegionBadge from "../../../../components/molecules/region-badge"
 import { Clock } from "lucide-react"
 import { format } from "date-fns"
 import Link from "next/link"
+import Image from "next/image"
 import { ShimmerButton, ShimmerText, ShimmerTitle } from "react-shimmer-effects"
 
 export const LoadingArticleCardRectangleHorizontal = () => {
@@ -26,11 +27,15 @@ const ArticleCardRectangleHorizontal = ({ article }: { article: Article }) => {
       <Link href={`/articles/${article.id}`} prefetch={false}>
         <div className="@container grid grid-cols-3 gap-4 bg-white rounded-lg ">
           <div className="col-span-1 flex justify-center items-center">
-            <img
-              src={article.image.previewUrl || "/placeholder.svg"}
-              alt={article.title}
-              className="rounded-lg object-cover aspect-video"
-            />
+            <div className="relative w-full aspect-video">
+              <Image
+                src={article.image.previewUrl || "/placeholder.svg"}
+                alt={article.title}
+                fill
+                sizes="(max-width: 640px) 33vw, (max-width: 1024px) 25vw, 20vw"
+                className="rounded-lg object-cover"
+              />
+            </div>
           </div>
 
           <div className="col-span-2 flex flex-col gap-1 ">

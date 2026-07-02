@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { ImageFile } from "@/types/common"
@@ -51,11 +52,14 @@ export function ImagePicker({ value, onChange, placeholderSrc = '/images/placeho
     <div className={cn("flex flex-col gap-3", className)}>
       <div className="rounded-md border bg-muted/20">
         <div className="flex items-start gap-4">
-          <div className={`${aspectRatioClass} w-full overflow-hidden rounded border bg-background`}>
-            <img
+          <div className={`${aspectRatioClass} relative w-full overflow-hidden rounded border bg-background`}>
+            <Image
               src={value?.previewUrl ?? placeholderSrc}
               alt={value?.previewUrl ? "Selected image preview" : "Placeholder image"}
-              className="h-full w-full object-cover"
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover"
+              unoptimized
             />
           </div>
         </div>

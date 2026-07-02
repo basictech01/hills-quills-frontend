@@ -1,6 +1,7 @@
 import { Article } from "@/features/article/types"
 import RegionBadge from "../../../../components/molecules/region-badge"
 import Link from "next/link"
+import Image from "next/image"
 import { ShimmerButton, ShimmerText, ShimmerTitle } from "react-shimmer-effects"
 
 export const LoadingArticleCardSquareHorizontal = () => {
@@ -23,11 +24,15 @@ const ArticleCardSquareHorizontal = ({ article }: { article: Article }) => {
       <Link href={`/articles/${article.id}`} prefetch={false}>
     <div className="@container grid grid-cols-3 gap-x-4 bg-white">
       <div className="col-span-1 flex justify-center items-center">
-        <img
-          src={article.image.previewUrl || "/placeholder.svg"}
-          alt={article.title}
-          className="rounded-lg object-cover aspect-square"
-        />
+        <div className="relative w-full aspect-square">
+          <Image
+            src={article.image.previewUrl || "/placeholder.svg"}
+            alt={article.title}
+            fill
+            sizes="(max-width: 640px) 33vw, (max-width: 1024px) 25vw, 20vw"
+            className="rounded-lg object-cover"
+          />
+        </div>
       </div>
 
       <div className="col-span-2 flex @xs:py-2 @sm:py-4 flex-col justify-between ">
